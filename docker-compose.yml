@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: overture_duckdb_dev
+    environment:
+      - PYTHONUNBUFFERED=1
+      - JUPYTER_TOKEN=dev
+      - JUPYTER_ENABLE_LAB=yes
+    volumes:
+      - .:/workspace
+      # Named local data volume
+      - data:/data
+      # Optional: Set GDRIVE_HOST_DIR in .env to mount Google Drive
+      - ${GDRIVE_HOST_DIR}:/data/gdrive
+    ports:
+      - "8888:8888"
+    # Keep alive for interactive dev; run notebooks manually
+    command: bash -lc "tail -f /dev/null"
+
+volumes:
+  data:
+    name: overture_gis_data

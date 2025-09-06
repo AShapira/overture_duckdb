@@ -1,0 +1,51 @@
+name: gis
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  # Core Jupyter environment
+  - jupyter
+  - notebook
+  - ipykernel
+  # Data wrangling & storage
+  - pandas
+  - numpy
+  - duckdb
+  - polars
+  - jupysql
+  # Visualization
+  - matplotlib
+  - seaborn
+  - plotly
+  - folium
+  # GIS Core
+  - geopandas
+  - shapely
+  - fiona
+  - pyproj
+  - rtree
+  - libspatialindex
+  # Raster & remote sensing
+  - rasterio
+  - rioxarray
+  - xarray
+  - gdal
+  # Geospatial databases
+  - psycopg2
+  - sqlalchemy
+  # Extras for analysis
+  - scikit-learn
+  - scipy
+  # Developer quality of life
+  - black
+  - isort
+  # System libs that help wheels bind correctly inside Conda
+  - proj
+  - geos
+  - geotiff
+  - pip:
+      # Keep empty for now; prefer conda-forge for geospatial
+      - 
+

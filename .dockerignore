@@ -1,0 +1,31 @@
+# Ignore Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# VCS
+.git/
+.gitignore
+
+# Editors
+.vscode/
+.idea/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Data
+data/
+*.parquet
+*.feather
+*.csv
+*.geojson
+*.gpkg
+*.shp
+*.db
+
+# Env files
+.env
+

@@ -1,0 +1,32 @@
+{
+  "name": "Overture DuckDB GIS Dev",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.isort"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/conda/envs/gis/bin/python",
+        "python.formatting.provider": "black",
+        "python.analysis.typeCheckingMode": "basic",
+        "jupyter.jupyterServerType": "local"
+      }
+    }
+  },
+  "postCreateCommand": "bash -lc 'python -m ipykernel install --user --name gis --display-name \"Python (gis)\"'",
+  "forwardPorts": [8888]
+}
+
